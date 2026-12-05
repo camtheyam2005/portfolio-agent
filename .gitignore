@@ -1,0 +1,10 @@
+# Local API keys and settings
+.env
+
+# Python virtual environments
+.venv/
+portfolio-agent/
+
+# Python cache
+__pycache__/
+*.pyc
