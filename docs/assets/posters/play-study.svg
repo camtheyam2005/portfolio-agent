@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1080" role="img" aria-labelledby="title desc">
+<title id="title">Play again, an original graphic study</title><desc id="desc">A cream typographic poster with red circles on a vermilion field. Placeholder artwork, not a project photograph.</desc>
+<rect width="1440" height="1080" fill="#cb3529"/>
+<path d="M0 850 1440 425v655H0Z" fill="#ba2e24"/>
+<g transform="translate(340 84) rotate(-8 390 450)">
+<rect x="18" y="24" width="760" height="910" fill="#81251f" opacity=".25"/>
+<rect width="760" height="910" fill="#efede4"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#211f1b">
+<text x="42" y="57" font-size="15" letter-spacing="3">A STUDY IN PLAY</text>
+<text x="718" y="57" font-size="15" text-anchor="end">CATELYN YAM</text>
+<text x="26" y="244" font-size="217" font-weight="900" letter-spacing="-18">PLAY</text>
+<text x="29" y="802" font-size="182" font-weight="900" letter-spacing="-15">AGAIN.</text>
+<text x="42" y="865" font-size="15" letter-spacing="2">DIGITAL SYSTEMS / OPEN POSSIBILITIES</text>
+</g>
+<circle cx="380" cy="471" r="205" fill="#cb3529"/>
+<g fill="none" stroke="#efede4" stroke-width="17">
+<ellipse cx="380" cy="471" rx="178" ry="69" transform="rotate(-40 380 471)"/>
+<ellipse cx="380" cy="471" rx="178" ry="69" transform="rotate(40 380 471)"/>
+</g>
+<circle cx="380" cy="471" r="31" fill="#211f1b"/>
+</g>
+<text x="57" y="1020" font-family="Arial,sans-serif" font-size="17" fill="#f9ddd4" letter-spacing="4">GRAPHIC PLACEHOLDER</text>
+</svg>

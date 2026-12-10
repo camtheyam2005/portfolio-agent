@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block announce %}{% endblock %}
+{% block tabs %}{% endblock %}
+{% block header %}
+<header class="md-header studio-header" id="top" data-md-component="header">
+  <a class="studio-wordmark" href="{{ 'index.html' | url }}" aria-label="Catelyn Yam, home">catelyn yam<span aria-hidden="true">*</span></a>
+  <nav class="studio-nav" aria-label="Main navigation">
+    <a href="{{ 'projects/' | url }}"{% if page and page.file.src_uri == 'projects.md' %} aria-current="page"{% endif %}>Work</a>
+    <a href="{{ 'evidence/' | url }}"{% if page and page.file.src_uri == 'evidence.md' %} aria-current="page"{% endif %}>About</a>
+    <button type="button" class="studio-search-trigger" data-search-open>Search</button>
+  </nav>
+  {% include "partials/search.html" %}
+</header>
+{% endblock %}
+{% block content %}
+{% set cover = config.extra.project_art.get(page.file.src_uri) if page else none %}
+{% if cover %}
+<figure class="case-cover">
+  <img src="{{ cover.image | url }}" alt="{{ cover.alt }}" width="1440" height="1080">
+  <figcaption>Original placeholder artwork · {{ cover.status }}<span>Project notes below</span></figcaption>
+</figure>
+{% endif %}
+{{ super() }}
+{% endblock %}
+{% block footer %}
+<footer class="studio-footer">
+  <div class="footer-signoff"><span>Catelyn Yam</span><p>Always a work<br>in <em>progress.</em></p></div>
+  <div class="footer-links"><a href="{{ 'projects/' | url }}">Explore the work</a><a href="{{ 'evidence/' | url }}">About & source notes</a><a href="{{ 'system/' | url }}">How this portfolio is made</a><a href="#top">Back to top</a></div>
+  <div class="footer-bottom"><span>Electronics, interfaces & a little curiosity.</span><span>© {{ build_date_utc.strftime('%Y') }} Catelyn Yam</span></div>
+</footer>
+{% endblock %}

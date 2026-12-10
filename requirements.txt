@@ -1,0 +1,2 @@
+# Prefer uv sync --locked for reproducible installation.
+-e .

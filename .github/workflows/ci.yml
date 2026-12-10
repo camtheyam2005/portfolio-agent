@@ -1,0 +1,27 @@
+# Validate pushes and pull requests without NVIDIA credentials.
+name: Test and build
+# Run verification for both repository pushes and PR updates.
+on:
+  push:
+  pull_request:
+# Grant read-only repository access for checkout and verification.
+permissions:
+  contents: read
+# Install locked dependencies, test, exercise offline tools, and archive the strict site build.
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          version: "0.13.13"
+      - run: uv sync --locked --python 3.12
+      - run: uv run pytest -q
+      - run: uv run python main.py fpga --offline --dry-run
+      - run: uv run mkdocs build --strict
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-site
+          path: site

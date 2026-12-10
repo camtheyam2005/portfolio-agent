@@ -8,3 +8,11 @@ portfolio-agent/
 # Python cache
 __pycache__/
 *.pyc
+
+# Private review checkpoints, generated site and local verification artifacts
+.portfolio-agent/
+.pytest_cache/
+site/
+dist/
+artifacts/
+*.egg-info/

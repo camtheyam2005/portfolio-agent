@@ -1,0 +1,72 @@
+# Metadata used by the generated portfolio website.
+site_name: Catelyn Yam
+site_description: A personal collection of electronics, interfaces, and ideas taking shape.
+# Configure Material, the custom banner, local SVG branding, and navigation features.
+theme:
+  name: material
+  custom_dir: overrides
+  font: false
+  logo: assets/mark.svg
+  favicon: assets/mark.svg
+  palette:
+    scheme: default
+    primary: custom
+    accent: red
+  features:
+    - content.code.copy
+    - search.suggest
+# Map public navigation labels to authored Markdown pages.
+nav:
+  - Home: index.md
+  - Projects:
+      - The collection: projects.md
+      - FPGA gaming platform: fpga.md
+      - PortfolioAgent: portfolio-agent.md
+      - Electrochemistry PCB & automation: electrochem.md
+      - Impedance interface: impedance.md
+      - LED PCB: led.md
+  - The process: system.md
+  - About & notes: evidence.md
+# Build a static search index; no model calls occur in the browser.
+plugins:
+  - search
+# Load the local stylesheet after the theme styles.
+extra_css:
+  - assets/styles.css
+extra_javascript:
+  - assets/portfolio.js
+# Enable the Markdown features used by case studies and source snapshots.
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight
+# Hide the automatic generator credit in the footer.
+extra:
+  generator: false
+  project_art:
+    fpga.md:
+      image: assets/posters/play-study.svg
+      alt: Play Again, an original typographic placeholder, not a project photograph
+      status: In development
+    portfolio-agent.md:
+      image: assets/posters/notes-study.svg
+      alt: Notes Into Form, original placeholder artwork, not an application screenshot
+      status: In development
+    electrochem.md:
+      image: assets/posters/current-study.svg
+      alt: Current, original placeholder art for an illustrative project
+      status: Illustrative · verify
+    impedance.md:
+      image: assets/posters/signal-study.svg
+      alt: Signal, original placeholder art for an illustrative project
+      status: Illustrative · verify
+    led.md:
+      image: assets/posters/light-study.svg
+      alt: Light, original placeholder art for an illustrative project
+      status: Illustrative · verify
+# Display the portfolio attribution in the footer.
+copyright: Catelyn Yam

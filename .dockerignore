@@ -1,0 +1,13 @@
+# Exclude credentials; allow the empty example file back into the build context.
+.env
+.env.*
+!.env.example
+# Exclude history, local environments, private runtime data, caches, and generated outputs.
+.git
+.venv
+portfolio-agent
+.portfolio-agent
+.pytest_cache
+__pycache__
+site
+artifacts

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" role="img" aria-labelledby="title desc">
+<title id="title">Light, an original poster study</title><desc id="desc">An amber poster with a black sunburst. Placeholder artwork for an illustrative LED project.</desc>
+<rect width="1200" height="1000" fill="#e9a94d"/>
+<g transform="translate(180 65) rotate(4 420 430)"><rect x="12" y="16" width="840" height="860" fill="#805426" opacity=".17"/><rect width="840" height="860" fill="#efba62"/>
+<g stroke="#27251f" stroke-width="30"><path d="M420 170v470M185 405h470M254 239l332 332M254 571l332-332M330 188l180 434M203 315l434 180M203 495l434-180M330 622l180-434"/></g><circle cx="420" cy="405" r="106" fill="#efba62"/><circle cx="420" cy="405" r="65" fill="#27251f"/>
+<g fill="#27251f" font-family="Arial,sans-serif"><text x="35" y="64" font-size="18" letter-spacing="3">SMALL THINGS / BRIGHT IDEAS</text><text x="22" y="815" font-size="190" font-weight="700" letter-spacing="-15">LIGHT.</text></g></g>
+<text x="40" y="960" font-family="Arial,sans-serif" font-size="16" fill="#513515" letter-spacing="3">GRAPHIC PLACEHOLDER</text></svg>

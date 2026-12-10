@@ -1,0 +1,19 @@
+<!-- Decorative conceptual PCB; title and description provide accessible context. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 620" role="img" aria-labelledby="title desc">
+<title id="title">Conceptual circuit board illustration</title><desc id="desc">Abstract PCB traces connect a central processor to interfaces. Decorative concept art, not a project schematic.</desc>
+<!-- Reusable grid pattern and gradients for the board background and glow. -->
+<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#305062"/></pattern><linearGradient id="panel" x2="1" y2="1"><stop stop-color="#152d3b"/><stop offset="1" stop-color="#101e2c"/></linearGradient><radialGradient id="glow"><stop stop-color="#54e4cb" stop-opacity=".16"/><stop offset="1" stop-color="#54e4cb" stop-opacity="0"/></radialGradient></defs>
+<!-- Draw the background, board outline, and the stylized traces/components. -->
+<rect width="760" height="620" fill="url(#grid)"/><circle cx="395" cy="300" r="290" fill="url(#glow)"/>
+<g transform="translate(60 28)"><path d="M100 90 460 30 625 181 578 440 218 524 42 360Z" fill="#0b1420" stroke="#324852" stroke-width="2"/><path d="m100 78 360-60 165 151-47 259-360 84L42 348Z" fill="url(#panel)" stroke="#54707a" stroke-width="1.5"/>
+<g fill="none" stroke="#3c7c7b" stroke-width="2"><path d="m113 138 102-18 69 67 1 65M135 184l55-10 55 52-7 60M154 252l62-12 28 25M325 105l-14 72M362 91l-13 78M405 110l-8 63M462 104l-11 74-41 35M540 192l-96 20M565 232l-115 23M550 276l-99 20M519 360l-78-61M465 410l-33-32 8-40M378 438l15-100M332 452l17-110M280 461l16-110M204 412l19-76M135 350l76-19"/></g>
+<g fill="none" stroke="#54e4cb" stroke-width="3"><path d="m125 313 88-17 43 35M247 106l-9 63 35 32M499 145l-14 51-54 13M537 316l-53 11-44-41M429 439l13-63-34-36M247 432l12-70 25-22"/></g>
+<g fill="#54e4cb"><circle cx="125" cy="313" r="5"/><circle cx="247" cy="106" r="5"/><circle cx="499" cy="145" r="5"/><circle cx="537" cy="316" r="5"/><circle cx="429" cy="439" r="5"/><circle cx="247" cy="432" r="5"/></g>
+<!-- Draw the processor package, pins, and portfolio lettering. -->
+<g transform="translate(244 196) rotate(-10)"><rect x="-10" y="-10" width="200" height="156" rx="5" fill="#182b35" stroke="#537075"/><rect width="180" height="136" rx="5" fill="#0b1720" stroke="#7c9a96"/>
+<g stroke="#89b8ae" stroke-width="5"><path d="M22-10v-18m23 18v-18m23 18v-18m23 18v-18m23 18v-18m23 18v-18m23 18v-18M22 146v18m23-18v18m23-18v18m23-18v18m23-18v18m23-18v18m23-18v18M-10 20h-18m18 23h-18m18 23h-18m18 23h-18m18 23h-18M190 20h18m-18 23h18m-18 23h18m-18 23h18m-18 23h18"/></g>
+<text x="22" y="51" fill="#54e4cb" font-family="monospace" font-size="15">CY / ENGINEERING</text><text x="22" y="79" fill="#c8d9df" font-family="monospace" font-size="22">MAKE. MEASURE.</text><text x="22" y="105" fill="#c8d9df" font-family="monospace" font-size="22">DOCUMENT.</text></g>
+<g fill="#101e2a" stroke="#8da399"><rect x="108" y="190" width="48" height="90" rx="4" transform="rotate(-10 108 190)"/><rect x="466" y="245" width="46" height="74" rx="4" transform="rotate(-10 466 245)"/></g>
+<g fill="#e6b97d"><circle cx="107" cy="105" r="8"/><circle cx="458" cy="45" r="8"/><circle cx="588" cy="179" r="8"/><circle cx="552" cy="409" r="8"/><circle cx="218" cy="484" r="8"/><circle cx="65" cy="341" r="8"/></g></g>
+<!-- Keep the conceptual-art label visible in the illustration itself. -->
+<text x="80" y="588" fill="#83a0ae" font-family="monospace" font-size="13" letter-spacing="2">CONCEPTUAL BOARD / NOT A PROJECT SCHEMATIC</text></svg>

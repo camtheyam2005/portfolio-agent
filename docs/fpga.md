@@ -1,28 +1,18 @@
-# FPGA Gaming Platform
+# FPGA gaming platform
 
-**Project Status:** In development
-
-## Engineering Objective
+## Objective
 Develop a modular FPGA-based retro gaming platform that supports original game cartridges.
 
-## Technologies
-- Lattice FPGA
-- SystemVerilog
-- SPI
-- PCB design
-- VGA and audio interfaces
+## Documented Architecture
+The project is described as a modular motherboard architecture built around an FPGA. The documented technologies include Lattice FPGA, SystemVerilog, SPI, PCB design, and VGA and audio interfaces. The notes do not specify which Lattice FPGA model is used, how SPI is integrated, what cartridge systems are supported, or the electrical behavior of the cartridge interface. Voltage domains, inter-component protocols, and interface timing details are not documented.
 
-## Technical Architecture (as documented)
-The platform is a modular FPGA-based retro gaming system intended to support original game cartridges. Documented technical elements include a Lattice FPGA, SystemVerilog design, SPI communication, PCB design, and VGA and audio interfaces. The source documentation does not provide further architectural details, subsystem breakdowns, or interface specifications.
+## Individual Contributions
+The following contributions are listed in the project documentation. Completion status is unspecified for each; the project as a whole is marked "In development."
 
-## My Contributions
-The following contributions are listed in the project documentation. Their completion status is not specified in the documentation, so each is explicitly marked as unspecified. The overall project status of "In development" does not by itself establish that any individual contribution is complete.
+- Modular motherboard architecture — completion status unspecified.
+- Cartridge interface design — completion status unspecified.
+- Logic-level adaptation — completion status unspecified.
+- Synthesis and verification planning — completion status unspecified.
 
-- **Modular motherboard architecture** — Contribution status: unspecified.
-- **Cartridge interface design** — Contribution status: unspecified.
-- **Logic-level adaptation** — Contribution status: unspecified.
-- **Synthesis and verification planning** — Contribution status: unspecified.
-
-## Completed vs. Planned or Ongoing Work
-- **Completed work:** No contributions or milestones are documented as completed.
-- **Planned or ongoing work:** The project is documented as "In development." Specific planned or ongoing tasks beyond the listed contributions are not detailed in the source documentation.
+## Status Notes
+The project status is "In development." This status does not establish that any listed contribution is complete, implemented, or verified. The technologies list does not establish that any subsystem is working. Details such as supported cartridge systems, FPGA model, interface protocols, and verification outcomes remain undocumented.
