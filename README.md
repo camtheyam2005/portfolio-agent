@@ -1,5 +1,15 @@
 # PortfolioAgent
 
+## At a glance
+
+- **Function:** Project notes → grounded drafts → human review → portfolio updates
+- **Skills:** Editorial art direction; reviewed GitHub Pages publishing
+- **Agent tools:** `list_projects` — discovery; `read_project` — evidence; `get_design_direction` — style guidance
+- **Monitoring:** Token counts; state traces; repetition/cycle detection; call budgets
+- **Verification:** Exact source quotes; draft checks; hash-bound approval; live commit checks
+- **Software:** Python — CLI; WSL/Ubuntu — Linux environment; NVIDIA NIM/Nemotron — inference; LangChain — tool loop; LangGraph/SQLite — workflow/checkpoints; uv — dependencies; pytest — tests; MkDocs Material — website; Git/GitHub Actions/Pages — versioning/CI/hosting; Docker — optional container; Codex — development assistance
+
+
 A runnable continuation of Catelyn Yam's existing WSL project: the same
 NVIDIA Nemotron model, LangChain read-only tools, and loop guard, now wrapped
 in a durable LangGraph review workflow and a MkDocs Material portfolio.
