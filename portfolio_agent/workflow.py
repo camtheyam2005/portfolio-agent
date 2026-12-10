@@ -10,6 +10,7 @@ from langgraph.types import interrupt
 
 from portfolio_agent.safety import (bounded_path, digest, read_notes, render_page,
                                     target_digest, validate_draft)
+from portfolio_agent.knowledge import knowledge_directory
 
 
 # Describe the evidence, proposed page, validation results, and review status shared by nodes.
@@ -18,6 +19,8 @@ class PortfolioState(TypedDict, total=False):
     prompt: str
     notes: str
     source_hash: str
+    source_directory: str
+    source_is_sample: bool
     target_hash: str | None
     draft: str
     page: str
@@ -28,14 +31,17 @@ class PortfolioState(TypedDict, total=False):
 
 
 # Connect deterministic review nodes around the supplied draft generator.
-def build_workflow(root: Path, generator, checkpointer):
+def build_workflow(root: Path, generator, checkpointer, *, knowledge_dir: Path | None = None):
     root = root.resolve()
+    directory = knowledge_dir if knowledge_dir is not None else knowledge_directory(root)
 
     # Read the source and capture source/destination hashes before invoking the model.
     def retrieve(state):
         project = state["project"]
-        notes = read_notes(root, project)
+        notes = read_notes(root, project, directory=directory)
         return {"notes": notes, "source_hash": digest(notes), "attempts": 0,
+                "source_directory": str(directory.resolve()),
+                "source_is_sample": directory.resolve() == (root / "examples/knowledge").resolve(),
                 "target_hash": target_digest(root, project), "errors": []}
 
     # Pass source, style guidance, and any validation feedback to one drafting attempt.
@@ -47,7 +53,8 @@ def build_workflow(root: Path, generator, checkpointer):
     # Check the draft and render the exact page whose digest will bind approval.
     def validate(state):
         errors = validate_draft(state["draft"], state["notes"], state["project"])
-        page = render_page(state["draft"], state["project"], state["source_hash"], state["notes"])
+        page = render_page(state["draft"], state["project"], state["source_hash"], state["notes"],
+                           include_snapshot=state["source_is_sample"])
         return {"errors": errors, "page": page, "digest": digest(page),
                 "status": "invalid" if errors else "pending"}
 
@@ -72,7 +79,9 @@ def build_workflow(root: Path, generator, checkpointer):
     def write(state):
         if state["status"] != "approved" or digest(state["page"]) != state["digest"]:
             raise ValueError("A matching human approval is required.")
-        if digest(read_notes(root, state["project"])) != state["source_hash"]:
+        if state.get("source_directory") != str(directory.resolve()):
+            raise ValueError("Source location changed or review predates private-note separation; generate a fresh draft.")
+        if digest(read_notes(root, state["project"], directory=directory)) != state["source_hash"]:
             raise ValueError("Source changed after drafting; generate a fresh draft.")
         target = bounded_path(root, "docs", state["project"])
         current = target_digest(root, state["project"])
@@ -112,6 +121,8 @@ def build_workflow(root: Path, generator, checkpointer):
 def review_diff(root: Path, state: dict) -> str:
     target = bounded_path(root, "docs", state["project"])
     old = target.read_text(encoding="utf-8") if target.exists() else ""
-    return "".join(difflib.unified_diff(old.splitlines(True), state["page"].splitlines(True),
+    notice = ("Private source: full notes are excluded, but the draft may quote or disclose them. Review before publishing.\n"
+              if not state.get("source_is_sample", False) else "")
+    return notice + "".join(difflib.unified_diff(old.splitlines(True), state["page"].splitlines(True),
                                          fromfile=f"docs/{state['project']}.md (current)",
                                          tofile=f"docs/{state['project']}.md (proposed)"))

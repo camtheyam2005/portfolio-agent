@@ -10,15 +10,16 @@ from langgraph.errors import GraphRecursionError
 from agent_monitor import AgentLoopError, LoopGuardMiddleware
 from portfolio_agent.design import get_design_direction
 from portfolio_agent.usage import track_usage
+from portfolio_agent.knowledge import knowledge_directory, source_path
 
 
 
 # Locate the checkout independently of the caller; PORTFOLIO_ROOT takes precedence.
 SCRIPT_DIR = Path(__file__).resolve().parent
 BASE_DIR = Path(os.getenv("PORTFOLIO_ROOT", str(
-    SCRIPT_DIR if (SCRIPT_DIR / "knowledge").is_dir() else Path.cwd()
+    SCRIPT_DIR if (SCRIPT_DIR / "mkdocs.yml").is_file() else Path.cwd()
 ))).resolve()
-KNOWLEDGE_DIR = (BASE_DIR / "knowledge").resolve()
+KNOWLEDGE_DIR = knowledge_directory(BASE_DIR)
 DEFAULT_MODEL = "nvidia/nemotron-3.5-super-vl-120b-a12b"
 
 # Tell the model how to ground claims; deterministic validation follows outside the model.
@@ -55,18 +56,11 @@ Return only the portfolio draft in Markdown, without a surrounding code fence.
 
 # Resolve a validated project slug to one direct, non-symlink knowledge file.
 def _project_path(project_name: str) -> Path | None:
-    """Resolve a plain project name to a Markdown file inside knowledge/."""
-    from portfolio_agent.safety import SLUG
-    if not SLUG.fullmatch(project_name) or KNOWLEDGE_DIR.is_symlink():
+    """Resolve a project name within the selected sample or private source folder."""
+    try:
+        return source_path(KNOWLEDGE_DIR, project_name)
+    except ValueError:
         return None
-    candidate = KNOWLEDGE_DIR / f"{project_name}.md"
-    if candidate.is_symlink():
-        return None
-    path = candidate.resolve()
-    # The resolved file must have knowledge/ as its direct parent.
-    if path.parent != KNOWLEDGE_DIR:
-        return None
-    return path
 
 
 # Expose sorted project names to the model through a read-only LangChain tool.

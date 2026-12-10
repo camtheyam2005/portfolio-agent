@@ -6,6 +6,8 @@ on:
     branches: [main]
   workflow_dispatch:
 # Default to read-only contents; only the deploy job gets Pages permissions.
+env:
+  PORTFOLIO_KNOWLEDGE_DIR: ${{ github.workspace }}/examples/knowledge
 permissions:
   contents: read
 # Serialize Pages deployments without cancelling an already running deployment.

@@ -17,8 +17,8 @@ from portfolio_agent.workflow import build_workflow
 # Provide temporary source and destination files for approval-workflow tests.
 @pytest.fixture
 def root(tmp_path):
-    (tmp_path / "knowledge").mkdir()
-    (tmp_path / "knowledge" / "alpha.md").write_text("# Alpha\n\nStatus: In development\n")
+    (tmp_path / "examples/knowledge").mkdir(parents=True)
+    (tmp_path / "examples/knowledge" / "alpha.md").write_text("# Alpha\n\nStatus: In development\n")
     (tmp_path / "docs").mkdir()
     (tmp_path / "docs" / "alpha.md").write_text("Existing page\n")
     return tmp_path
@@ -60,7 +60,7 @@ def test_approval_writes_exact_reviewed_page_with_snapshot(root):
     assert final["status"] == "written"
     page = (root / "docs" / "alpha.md").read_text()
     assert digest(page) == state["digest"]
-    assert "Read the exact source snapshot" in page
+    assert "Read the exact sample source snapshot" in page
 
 
 # Verify that reject does not write.
@@ -82,7 +82,7 @@ def test_wrong_digest_cannot_write(root):
 
 
 # Verify that changed files block approved write.
-@pytest.mark.parametrize("folder", ["knowledge", "docs"])
+@pytest.mark.parametrize("folder", ["examples/knowledge", "docs"])
 def test_changed_files_block_approved_write(root, folder):
     graph = graph_for(root)
     state = graph.invoke({"project": "alpha"}, CONFIG)
@@ -162,7 +162,7 @@ def test_fabricated_quote_rejected():
 
 # Verify that source size and secret limits.
 def test_source_size_and_secret_limits(root):
-    source = root / "knowledge" / "alpha.md"
+    source = root / "examples/knowledge" / "alpha.md"
     source.write_text("x" * 100_001)
     with pytest.raises(ValueError, match="100 KB"):
         read_notes(root, "alpha")
@@ -173,7 +173,7 @@ def test_source_size_and_secret_limits(root):
 
 # Verify that real langchain offline tools and no default write.
 def test_real_langchain_offline_tools_and_no_default_write(root):
-    with patch.object(main, "BASE_DIR", root), patch.object(main, "KNOWLEDGE_DIR", root / "knowledge"), \
+    with patch.object(main, "BASE_DIR", root), patch.object(main, "KNOWLEDGE_DIR", root / "examples/knowledge"), \
          patch.object(main, "ChatNVIDIA", side_effect=AssertionError("Network model called")), \
          contextlib.redirect_stdout(io.StringIO()) as output:
         main.main(["alpha", "--offline"])

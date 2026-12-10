@@ -17,6 +17,16 @@ def git(root, *args):
                           text=True).stdout.strip()
 
 
+def test_publisher_refuses_tracked_legacy_private_notes(release):
+    root = release["root"]
+    (root / "knowledge").mkdir()
+    (root / "knowledge/private.md").write_text("Private source must not ship")
+    git(root, "add", "knowledge/private.md")
+    git(root, "commit", "-m", "Accidentally track legacy notes")
+    with pytest.raises(ValueError, match="Legacy/private knowledge"):
+        publish._check_workflow(root, git(root, "rev-parse", "HEAD"))
+
+
 @pytest.fixture
 def release(tmp_path, monkeypatch):
     remote = tmp_path / "remote.git"

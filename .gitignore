@@ -16,3 +16,7 @@ site/
 dist/
 artifacts/
 *.egg-info/
+
+# Local/private notes must never enter source releases or Docker build contexts.
+/knowledge/
+/private-knowledge/

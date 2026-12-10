@@ -3,6 +3,8 @@ FROM python:3.12-slim
 COPY --from=ghcr.io/astral-sh/uv:0.13.13 /uv /usr/local/bin/uv
 # Run installation, build, and serving commands from the project directory.
 WORKDIR /app
+# Build/runtime defaults contain only synthetic public evidence.
+ENV PORTFOLIO_KNOWLEDGE_DIR=/app/examples/knowledge
 # Cache dependency installation separately from changes to project source.
 COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --no-install-project --no-dev

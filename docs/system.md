@@ -16,7 +16,7 @@ durable human approval boundary across CLI invocations.
 
 ## The path from note to page
 
-1. **Retrieve:** resolve a validated slug inside `knowledge/` and snapshot its hash.
+1. **Retrieve:** resolve a validated slug in public `examples/knowledge/` or a configured external private folder and snapshot its hash. Full private notes are not embedded in pages.
 2. **Draft:** call the model with only read-only tools. Successful source retrieval is required.
 3. **Validate:** check structure, exact source quotes, citation, verification labeling,
    size, and unsafe markup. Retry once on validation failure.
@@ -75,3 +75,13 @@ The publisher verifies the deployed commit using the site's `deployment.json`,
 then checks the homepage and stylesheet. It cannot report an unverified page as
 published successfully. This capability belongs to the review-first CLI, while the
 model's three drafting tools remain read-only.
+
+## Private evidence
+
+Public samples live in `examples/knowledge/`; real notes belong outside the checkout.
+Set `PORTFOLIO_KNOWLEDGE_DIR` to their absolute folder in local configuration.
+The source location and content hash are bound to each review. Switching folders
+or editing notes requires a fresh draft. Full private source snapshots are omitted
+from published proposals; quotations still require human privacy review. Local
+checkpoints retain notes and must remain private. Existing public case studies
+are preserved; the public source index now contains synthetic examples only.

@@ -11,3 +11,7 @@ portfolio-agent
 __pycache__
 site
 artifacts
+
+# Local/private notes must never enter source releases or Docker build contexts.
+/knowledge/
+/private-knowledge/

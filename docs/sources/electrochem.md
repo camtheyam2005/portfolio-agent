@@ -1,10 +1,10 @@
-# Electrochemistry PCB & automation
+# Sample: Electrochemistry interface
 
-Status: Illustrative — verify before publication.
+Status: Illustrative sample; not a personal project record.
 
-## Supplied context
-- Project topic: electrochemistry PCB and automation.
+## Objective
+Explore a hypothetical electrochemistry interface for a drafting demonstration.
 
-## Evidence needed
-The circuit, control architecture, individual contributions, completion status,
-test setup, and results have not been provided. Do not infer these details.
+## Evidence limits
+No implementation, individual contributions, measurements, or completed milestones are documented.
+This synthetic fixture is safe to publish and is used by CI and Docker examples.

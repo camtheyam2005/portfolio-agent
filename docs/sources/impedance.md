@@ -1,10 +1,10 @@
-# Impedance interface
+# Sample: Impedance display
 
-Status: Illustrative — verify before publication.
+Status: Illustrative sample; not a personal project record.
 
-## Supplied context
-- Project topic: impedance interface.
+## Objective
+Explore a hypothetical impedance display for a drafting demonstration.
 
-## Evidence needed
-The interface architecture, measurement method, frequency range, accuracy,
-individual contributions, completion status, and results have not been provided.
+## Evidence limits
+No implementation, individual contributions, measurements, or completed milestones are documented.
+This synthetic fixture is safe to publish and is used by CI and Docker examples.

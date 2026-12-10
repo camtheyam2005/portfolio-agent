@@ -31,8 +31,9 @@ def bounded_path(root: Path, folder: str, project: str) -> Path:
 
 
 # Reject missing, oversized, empty, or secret-like source notes before model use.
-def read_notes(root: Path, project: str) -> str:
-    path = bounded_path(root, "knowledge", project)
+def read_notes(root: Path, project: str, *, directory: Path | None = None) -> str:
+    from portfolio_agent.knowledge import knowledge_directory, source_path
+    path = source_path(directory if directory is not None else knowledge_directory(root), project)
     if not path.is_file():
         raise ValueError("Project documentation not found.")
     if path.stat().st_size > MAX_SOURCE_BYTES:
@@ -80,11 +81,13 @@ def validate_draft(draft: str, notes: str, project: str) -> list[str]:
     return errors
 
 
-# Attach the escaped source snapshot to the page that the human will review.
-def render_page(draft: str, project: str, source_hash: str, notes: str) -> str:
-    # Escaped source snapshot travels with the approved page, preventing stale
-    # separate evidence pages and avoiding another filesystem mutation.
-    return (draft.rstrip() + "\n\n---\n\n"
-            f"Source: `knowledge/{project}.md` · SHA-256: `{source_hash}`\n\n"
-            '<details class="source-snapshot"><summary>Read the exact source snapshot</summary>'
-            f"<pre>{html.escape(notes)}</pre></details>\n")
+# Only synthetic public samples may carry a full snapshot into a proposed page.
+def render_page(draft: str, project: str, source_hash: str, notes: str, *, include_snapshot=False) -> str:
+    # Private notes remain in local checkpoints; publication includes only the
+    # reviewed prose and a logical source label, never the private filesystem path.
+    page = (draft.rstrip() + "\n\n---\n\n"
+            f"Source: `knowledge/{project}.md` · SHA-256: `{source_hash}`\n\n")
+    if include_snapshot:
+        return (page + '<details class="source-snapshot"><summary>Read the exact sample source snapshot</summary>'
+                f"<pre>{html.escape(notes)}</pre></details>\n")
+    return page + "Private source notes omitted. Review all quoted text before publication.\n"

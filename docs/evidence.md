@@ -14,16 +14,17 @@ prepared. They do not depict completed hardware or verified project outcomes.
 
 | Source notes | How they are used |
 | :--- | :--- |
-| [FPGA gaming platform](sources/fpga.md) | Original WSL project notes; in development. |
-| [PortfolioAgent](sources/portfolio-agent.md) | Original WSL project notes, including creator and intended model. |
-| [Electrochemistry PCB & automation](sources/electrochem.md) | Illustrative scaffold based on a supplied topic. |
-| [Impedance interface](sources/impedance.md) | Illustrative scaffold based on a supplied topic. |
-| [LED PCB](sources/led.md) | Illustrative scaffold based on a supplied topic. |
+| [FPGA gaming platform](sources/fpga.md) | Synthetic public sample; not the private project record. |
+| [PortfolioAgent](sources/portfolio-agent.md) | Synthetic public sample; not the private project record. |
+| [Electrochemistry PCB & automation](sources/electrochem.md) | Synthetic public sample; engineering details unverified. |
+| [Impedance interface](sources/impedance.md) | Synthetic public sample; engineering details unverified. |
+| [LED PCB](sources/led.md) | Synthetic public sample; engineering details unverified. |
 
-Source pages are public snapshots deliberately included for this sample site.
-Local `knowledge/` notes are sent to the configured NVIDIA endpoint during live
-generation. Put only material you intend to share with that provider in those files.
-Keep credentials and private documents outside `knowledge/` and `docs/`.
+These source pages contain synthetic samples for the public demo, not private
+project notes or evidence for the existing case studies. Private notes live outside
+the checkout and are sent to the configured NVIDIA endpoint during live drafting.
+Full private source snapshots are excluded from new pages; reviewed drafts may
+still contain quotations. Never place private notes or credentials in `docs/`.
 
 ## Reading the status labels
 

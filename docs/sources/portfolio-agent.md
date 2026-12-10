@@ -1,18 +1,10 @@
-# Portfolio Agent
+# Sample: Portfolio drafting agent
 
-Status: In Development
+Status: Illustrative sample; not a personal project record.
 
-Creator: Catelyn Yam
+## Objective
+Explore a hypothetical portfolio drafting agent for a drafting demonstration.
 
-Started on: Dec. 4, 2026
-
-# Objective
-Create an AI Agent platform in Linux using WSL partition on my local device by integrating Nvidia NIM nemotron-3.5-super-vl-120b-a12b model.
-This agent builds a portfolio website based on context it is given.
-
-# Technologies used
-- Windows Subsystem for Linux (WSL)
-- Ubuntu-26.04
-- NVIDIA NIM nemotron-3.5-super-vl-120b-a12b
-- Python3 venv
-- Git/Github
+## Evidence limits
+No implementation, individual contributions, measurements, or completed milestones are documented.
+This synthetic fixture is safe to publish and is used by CI and Docker examples.

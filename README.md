@@ -30,11 +30,11 @@ To run the AI agent, create `.env` and set your own `NVIDIA_API_KEY`. An existin
 ```bash
 test -f .env || cp .env.example .env
 # Edit .env before continuing.
-docker run --rm --env-file .env portfolio-agent \
+docker run --rm --env-file .env --env PORTFOLIO_KNOWLEDGE_DIR=/app/examples/knowledge portfolio-agent \
   uv run --no-sync python main.py fpga --dry-run
 ```
 
-This prints a draft without changing the website. Replace `fpga` with another project slug. NVIDIA inference requires internet and model access, not a local GPU. Add your own notes under `knowledge/` and rebuild the image to include them.
+This prints a draft without changing the website. Replace `fpga` with another project slug. NVIDIA inference requires internet and model access, not a local GPU. The image uses synthetic notes in `examples/knowledge/`. Never copy private notes into the image; mount them read-only as shown below.
 
 To preview the included website instead, run:
 
@@ -59,9 +59,24 @@ uv run python main.py fpga --dry-run
 
 Live NVIDIA inference is the default; no local GPU is required. The default model is `nvidia/nemotron-3.5-super-vl-120b-a12b`; override it with `NVIDIA_MODEL` and `NVIDIA_BASE_URL`.
 
+## Private notes and public samples
+
+Public `examples/knowledge/` files are synthetic fixtures for CI and Docker, not personal project evidence. Store real notes outside the checkout, for example `~/.local/share/portfolio-agent/knowledge/PROJECT.md`, and set an **absolute** `PORTFOLIO_KNOWLEDGE_DIR` in your ignored `.env` or shell environment. Unset it to use the samples. A missing configured folder fails rather than silently substituting sample evidence.
+
+For private notes in Docker (Bash), pass the key with `.env` and override the host path with a read-only mount:
+
+```bash
+docker run --rm --env-file .env \
+  --env PORTFOLIO_KNOWLEDGE_DIR=/private-knowledge \
+  --mount "type=bind,src=$HOME/.local/share/portfolio-agent/knowledge,dst=/private-knowledge,readonly" \
+  portfolio-agent uv run --no-sync python main.py fpga --dry-run
+```
+
+Private notes are sent to NVIDIA for live drafting and retained in local review checkpoints. Full private source snapshots are omitted from new pages; drafts can still quote or disclose notes, so inspect the full diff before approving. `knowledge/PROJECT.md` in generated citations is a logical source label, not a public file path. Old pending reviews require a fresh proposal after this migration. Previously committed notes remain accessible in Git history and older deployments; this change does not erase them.
+
 ## Draft and review
 
-Add shareable evidence to `knowledge/PROJECT.md`, using a lowercase slug of letters, numbers, underscores or hyphens (maximum 64 characters).
+Fresh checkouts use synthetic `examples/knowledge/PROJECT.md` samples. For your own notes, set an external source folder as described below. Use lowercase project slugs of letters, numbers, underscores or hyphens (maximum 64 characters).
 
 ```bash
 uv run python main.py fpga --stage
@@ -73,7 +88,7 @@ uv run python main.py --reject REVIEW_ID
 
 Default runs preview a draft. `--stage` saves a private review; approval writes only the reviewed project page. Changed notes or destination files require a fresh proposal. The model has no shell, filesystem-write, or GitHub tools.
 
-Validation checks structure and literal evidence, not every factual claim. Review the prose yourself. Live drafting sends notes to NVIDIA; keep credentials and private material outside `knowledge/` and `docs/`.
+Validation checks structure and literal evidence, not every factual claim. Review the prose yourself. Live drafting sends notes to NVIDIA. Keep private notes outside the checkout; keep credentials out of Git and private content out of `docs/`.
 
 ## Preview and publish
 

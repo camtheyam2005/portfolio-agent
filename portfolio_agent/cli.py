@@ -103,7 +103,7 @@ def run_cli(api, argv=None):
         project, notes, prompt, errors, offline=args.offline)
     try:
         with checkpoint(root, bool(args.stage or review_id)) as saver:
-            graph = build_workflow(root, generator, saver)
+            graph = build_workflow(root, generator, saver, knowledge_dir=api.KNOWLEDGE_DIR)
             thread_id = review_id or uuid.uuid4().hex
             config = {"configurable": {"thread_id": thread_id}, "recursion_limit": 30}
             # Resume saved state; reviewing or deciding never regenerates the draft.

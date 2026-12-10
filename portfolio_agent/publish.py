@@ -148,6 +148,8 @@ def _check_workflow(root, head):
         raise ValueError("The committed deploy.yml must support pushes to main and workflow_dispatch.")
     names = _git(root, "ls-tree", "-r", "--name-only", head).splitlines()
     for name in names:
+        if name.startswith(("knowledge/", "private-knowledge/")):
+            raise ValueError("Legacy/private knowledge is tracked; move notes outside the checkout before publishing.")
         parts = Path(name).parts
         if any(part in {".portfolio-agent", ".venv", "__pycache__"} or
                (part.startswith(".env") and part != ".env.example") for part in parts):

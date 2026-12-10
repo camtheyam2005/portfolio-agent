@@ -5,6 +5,8 @@ on:
   push:
   pull_request:
 # Grant read-only repository access for checkout and verification.
+env:
+  PORTFOLIO_KNOWLEDGE_DIR: ${{ github.workspace }}/examples/knowledge
 permissions:
   contents: read
 # Install locked dependencies, test, exercise offline tools, and archive the strict site build.

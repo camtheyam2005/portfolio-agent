@@ -1,20 +1,10 @@
-# FPGA Gaming Platform
+# Sample: FPGA game interface
 
-Status: In development
+Status: Illustrative sample; not a personal project record.
 
 ## Objective
-Develop a modular FPGA-based retro gaming platform
-that supports original game cartridges.
+Explore a hypothetical fpga game interface for a drafting demonstration.
 
-## Technologies
-- Lattice FPGA
-- SystemVerilog
-- SPI
-- PCB design
-- VGA and audio interfaces
-
-## My contributions
-- Modular motherboard architecture
-- Cartridge interface design
-- Logic-level adaptation
-- Synthesis and verification planning
+## Evidence limits
+No implementation, individual contributions, measurements, or completed milestones are documented.
+This synthetic fixture is safe to publish and is used by CI and Docker examples.

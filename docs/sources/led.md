@@ -1,10 +1,10 @@
-# LED PCB
+# Sample: LED board
 
-Status: Illustrative — verify before publication.
+Status: Illustrative sample; not a personal project record.
 
-## Supplied context
-- Project topic: LED PCB.
+## Objective
+Explore a hypothetical led board for a drafting demonstration.
 
-## Evidence needed
-The circuit, LED selection, layout, power design, individual contributions,
-completion status, and results have not been provided. Do not infer them.
+## Evidence limits
+No implementation, individual contributions, measurements, or completed milestones are documented.
+This synthetic fixture is safe to publish and is used by CI and Docker examples.
