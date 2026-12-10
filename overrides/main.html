@@ -7,9 +7,7 @@
   <nav class="studio-nav" aria-label="Main navigation">
     <a href="{{ 'projects/' | url }}"{% if page and page.file.src_uri == 'projects.md' %} aria-current="page"{% endif %}>Work</a>
     <a href="{{ 'evidence/' | url }}"{% if page and page.file.src_uri == 'evidence.md' %} aria-current="page"{% endif %}>About</a>
-    <button type="button" class="studio-search-trigger" data-search-open>Search</button>
   </nav>
-  {% include "partials/search.html" %}
 </header>
 {% endblock %}
 {% block content %}

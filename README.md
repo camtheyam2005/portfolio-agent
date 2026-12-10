@@ -152,7 +152,7 @@ uv run mkdocs build --strict
 ```
 
 The responsive site includes a custom home page, project index, five case
-studies, the workflow explanation, evidence index, and full-text search.
+studies, the workflow explanation, and evidence index. Site search is disabled.
 The existing FPGA and PortfolioAgent case studies remain intact. Static
 `docs/sources/` pages are sample snapshots; newly generated pages contain their
 own exact source snapshot. Review the source pages before publishing private notes.

@@ -14,7 +14,6 @@ theme:
     accent: red
   features:
     - content.code.copy
-    - search.suggest
 # Map public navigation labels to authored Markdown pages.
 nav:
   - Home: index.md
@@ -27,14 +26,11 @@ nav:
       - LED PCB: led.md
   - The process: system.md
   - About & notes: evidence.md
-# Build a static search index; no model calls occur in the browser.
-plugins:
-  - search
+# Disable MkDocs' default search plugin and index generation.
+plugins: []
 # Load the local stylesheet after the theme styles.
 extra_css:
   - assets/styles.css
-extra_javascript:
-  - assets/portfolio.js
 # Enable the Markdown features used by case studies and source snapshots.
 markdown_extensions:
   - admonition

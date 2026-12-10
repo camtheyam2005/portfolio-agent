@@ -36,6 +36,10 @@ space and alignment to create hierarchy. Favor large, sharp-edged project imager
 and asymmetric compositions over dashboard cards, colored status pills, terminal
 motifs, decorative code, neon circuitry, gradients, or floating interface panels.
 
+Keep site search disabled: use direct Work, About, and project links rather than
+a search field or generated search index. This is a site-navigation preference;
+prompt-injection safeguards still belong to the local AI drafting workflow.
+
 Keep the primary navigation short. Visitors should reach a project and understand
 its purpose quickly. On case studies, retain visible headings, readable line
 lengths, source access, and a route back to the work. Do not hide essential text
