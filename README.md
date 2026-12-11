@@ -2,7 +2,7 @@
 
 Turns project notes into source-grounded portfolio pages through AI drafting, human review, and GitHub Pages publishing.
 
-[Live portfolio](https://camtheyam2005.github.io/portfolio-agent/)
+[See Catelyn's Live Portfolio (in progress)](https://camtheyam2005.github.io/portfolio-agent/)
 
 ## What it does
 
